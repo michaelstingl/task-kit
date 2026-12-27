@@ -5,6 +5,17 @@ Format: [Keep a Changelog](https://keepachangelog.com); versioning follows SemVe
 README "Versioning" section). The canonical version number lives only in `kit.schema.json`
 (`version`); this file is the only place release notes live.
 
+## 0.10.0
+
+### Added
+- **`owner` and `next_step`** (both optional, single-line strings) in the kit frontmatter: who is on the hook, and the next concrete step.
+- **`deployed`** as a kit `status`: an ops kit whose change is live. Valid alongside all 0.9 statuses, so existing kits stay valid.
+- **Contribution fields documented in the generic schema** (`upstream`, `issue_url`, `type`, `reproduced`, `repro_feasible`, `spec_anchor`, `verdict`, `owned_upstream`, `priority`, `upstream_pr`, `internal_issue`). They were already accepted (`additionalProperties: true`); listing them lets tooling validate them.
+- **`kit-check.ts` — read-only kit health check** over one or more kit roots: `bun kit-check.ts <kitsDir> [kitsDir...] [--json] [--no-github] [--lint] [--stale-days N]`. Reports ERROR (no lead file, no frontmatter, missing required field, `kit` ≠ folder, bad date, status off-enum, rclone conflict copies `*..path1`/`*..path2`) and WARN (STATE.md fallback, `updated` older than the newest file, active kit untouched > N days, GitHub drift, contribution field issues, marker lint with `--lint`). GitHub drift reads ONLY frontmatter refs (`links`, `repos[].refs`, contribution `upstream`/`upstream_pr`/`internal_issue`), never prose. Exit 1 only on ERROR.
+
+### Fixed
+- **`watch.ts` `parseRepos` now reads quoted refs** (`refs: ["#173"]`). Quoted entries were silently dropped, so the status reconcile never saw those PRs.
+
 ## 0.9.1
 
 ### Changed

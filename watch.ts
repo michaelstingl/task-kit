@@ -56,7 +56,8 @@ export function parseRepos(scope: string): RepoEntry[] {
   let inRepos = false, inRefs = false, cur: RepoEntry | null = null;
   const push = () => { if (cur) out.push(cur); cur = null; };
   const add = (raw: string, e: RepoEntry) => {
-    for (const t of raw.split(",").map((s) => s.trim()).filter(Boolean)) {
+    // refs may be quoted in YAML flow lists (refs: ["#173"]); strip one quote pair before matching.
+    for (const t of raw.split(",").map((s) => s.trim().replace(/^(["'])(.*)\1$/, "$2").trim()).filter(Boolean)) {
       const m = t.match(/^([A-Za-z0-9][\w.-]*\/[A-Za-z0-9][\w.-]*)?#(\d+)$/);
       if (m) e.refs.push(`${m[1] ?? e.repo}#${m[2]}`);   // bare #n -> this entry's own repo
     }

@@ -1,9 +1,11 @@
 ---
 kit: <slug>
 title: "<one-line problem or topic>"
-status: active          # active | blocked | scoping | building | reviewing | submitted | parked | reference | merged | done | closed
+status: active          # active | blocked | scoping | building | reviewing | submitted | deployed | parked | reference | merged | done | closed
 area: [<tag>]           # optional: topic tags for filtering (board.ts)
 links: [<org/repo#n>, <url>]   # optional: related issues / PRs / sources
+# owner: <admin|homie|michael|codex>   # optional: who is on the hook for the next step
+# next_step: "<one line>"          # optional: the next concrete step
 created: <YYYY-MM-DD>
 updated: <YYYY-MM-DD>
 repos:

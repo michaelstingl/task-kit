@@ -37,6 +37,8 @@ It reads the status order and field rules from `kit.schema.json` (one source) an
 
 **Watch upstream:** `bun watch.ts` checks the GitHub issues/PRs your kits reference (from `links:`, markers, prose) and flags merged/closed (`●`) and anything that moved since the kit was last updated (`▲`). Read-only; requires an authenticated `gh`.
 
+**Kit check:** `bun kit-check.ts <kitsDir> [kitsDir...]` checks structure, schema, staleness and GitHub drift (frontmatter refs only) and groups findings into ERROR and WARN. `--json` for machines, `--no-github` to skip `gh`, `--lint` to include marker lint, `--stale-days N` (default 14). Lead file is `SCOPE.md`, or `STATE.md` if there is no `SCOPE.md`. Exit code 1 only on ERROR. Read-only.
+
 **Two changelogs, different scopes:** the repo-level `CHANGELOG.md` is release notes for this convention/tooling; a kit's own `## Changelog` is that kit's worklog. They never overlap.
 
 **Lifecycle:** when a kit is finished, set `status: merged | done | closed` — `board.ts` hides those by default (`--all` shows them), so the board stays "what needs attention". To retire a kit entirely, move it out of `kits/` into a sibling `kit-archive/` (the board only scans `kits/`).
