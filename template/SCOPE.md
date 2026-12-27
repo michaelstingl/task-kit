@@ -1,7 +1,7 @@
 ---
 kit: <slug>
 title: "<one-line problem or topic>"
-status: active          # active | blocked | scoping | building | reviewing | submitted | parked | reference | merged | done | closed
+status: active          # active | blocked | scoping | building | reviewing | submitted | deployed | parked | reference | merged | done | closed
 area: [<tag>]           # optional: topic tags for filtering (board.ts)
 links: [<org/repo#n>, <url>]   # optional: things you REFERENCE but do not own
 # repos:                      # optional: your OWN work — one entry per repo+branch
@@ -10,6 +10,8 @@ links: [<org/repo#n>, <url>]   # optional: things you REFERENCE but do not own
 #     refs: [#12, #14]        #   issues AND PRs, unlimited; bare #n = this entry's repo
 #                             #   IN-FLIGHT ONLY — drop an entry once its work lands. watch.ts
 #                             #   reconciles status: against these, so stale entries make it lie.
+# owner: <admin|homie|michael|codex>   # optional: who is on the hook for the next step
+# next_step: "<one line>"          # optional: the next concrete step
 created: <YYYY-MM-DD>
 updated: <YYYY-MM-DD>
 ---

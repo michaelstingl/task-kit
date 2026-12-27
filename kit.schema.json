@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/michaelstingl/task-kit/kit.schema.json",
-  "version": "0.9.1",
+  "version": "0.10.0",
   "title": "Generic kit frontmatter",
   "marker": {
     "description": "The inline HTML-comment markers board.ts aggregates and lint.ts validates. These are CLOSED SETS: lint.ts rejects, at write time, any kind or status outside them — so sprawl (invented statuses like superseded/dead, invented kinds like FINDING/TRIGGER) cannot accumulate for the board to warn about later. The board hides `status.terminal`, treats absent + `status.open` as open, and never counts `NOTE`.",
@@ -34,8 +34,18 @@
     },
     "status": {
       "type": "string",
-      "description": "Lifecycle stage. This enum is the single source for both validation and board sort order (board.ts reads it). A domain method that needs different stages ships its own schema.",
-      "enum": ["active", "blocked", "scoping", "building", "reviewing", "submitted", "parked", "reference", "merged", "done", "closed"]
+      "description": "Lifecycle stage. This enum is the single source for both validation and board sort order (board.ts reads it). A domain method that needs different stages ships its own schema. Recommended KISS set for new kits: active, blocked, parked, submitted, merged, deployed, done, closed (the other values stay valid for existing kits).",
+      "enum": ["active", "blocked", "scoping", "building", "reviewing", "submitted", "deployed", "parked", "reference", "merged", "done", "closed"]
+    },
+    "owner": {
+      "type": "string",
+      "description": "Who is on the hook for the next step, e.g. admin, homie, michael, codex. Optional.",
+      "minLength": 1
+    },
+    "next_step": {
+      "type": "string",
+      "description": "The next concrete step, one line. Optional; detail stays in the kit prose.",
+      "minLength": 1
     },
     "area": {
       "type": "array",
@@ -85,6 +95,28 @@
         }
       }
     },
+    "upstream": {
+      "type": "string",
+      "description": "Contribution kits: where the upstream issue lives, org/repo#number. Optional here; a contribution-method schema may require it.",
+      "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+#[0-9]+$"
+    },
+    "issue_url": { "type": ["string", "null"], "description": "Contribution kits: URL of the upstream issue, or null." },
+    "type": {
+      "type": "string",
+      "description": "Contribution kits: kit shape. When set, kit-check.ts also validates the contribution fields.",
+      "enum": ["contribution", "observation"]
+    },
+    "reproduced": { "type": "string", "description": "Contribution kits: reproduced first-hand?", "enum": ["yes", "no"] },
+    "repro_feasible": { "type": "string", "description": "Contribution kits: reproducible on our stack?", "enum": ["yes", "likely", "no"] },
+    "spec_anchor": { "type": "string", "description": "Contribution kits: spec or in-tree precedent?", "enum": ["yes", "partial", "no"] },
+    "verdict": { "type": "string", "description": "Contribution kits: triage outcome.", "enum": ["pioneer", "clarify-first", "observe-only", "skip"] },
+    "owned_upstream": {
+      "description": "Contribution kits: false if unowned, else a maintainer handle and/or PR reference.",
+      "oneOf": [{ "type": "boolean", "const": false }, { "type": "string", "minLength": 1 }]
+    },
+    "priority": { "type": "string", "enum": ["high", "medium", "low"] },
+    "upstream_pr": { "type": ["string", "null"], "description": "Contribution kits: URL of the upstream PR, or null." },
+    "internal_issue": { "type": ["string", "null"], "description": "Contribution kits: internal tracking issue refs, or null." },
     "created": { "type": "string", "format": "date" },
     "updated": { "type": "string", "format": "date" }
   }
